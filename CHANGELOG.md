@@ -3,6 +3,12 @@
 Newest version first. The section of a version is shown to users when they install the update,
 so it is written in their language (German) and in plain words.
 
+## 2.1.1
+
+- Behoben: Unter Linux ließ sich Concierge nach einem Update manchmal nicht mehr starten.
+  Falls das nach diesem Update passiert: Rechtsklick auf `start.sh` → Eigenschaften →
+  Berechtigungen → Haken bei „Ist ausführbar“ setzen. Bei späteren Updates passiert das nicht mehr.
+
 ## 2.1.0
 
 - Neu: **Mehrere Veranstaltungen gleichzeitig.** Eine neue Veranstaltung archiviert die bisherige
