@@ -205,6 +205,12 @@ def test_install_replaces_files_and_removes_stale(install_dir, update_zip):
         assert "app/obsolete.py" in zf.namelist()
 
 
+@pytest.mark.skipif(os.name == "nt", reason="Windows has no executable bit")
+def test_install_keeps_start_script_executable(install_dir, update_zip):
+    updater.install(updater.check(update_zip.read_bytes()), install_dir)
+    assert os.access(install_dir / "start.sh", os.X_OK)
+
+
 def test_install_rolls_back_on_error(install_dir, update_zip, monkeypatch):
     original_main = (install_dir / "app" / "main.py").read_bytes()
     calls = {"n": 0}

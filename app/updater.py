@@ -345,6 +345,9 @@ def install(update: Update, root: Path = ROOT) -> Path:
             tmp = root / (rel + ".new")
             tmp.parent.mkdir(parents=True, exist_ok=True)
             tmp.write_bytes(content)
+            if rel.endswith(".sh"):
+                # A freshly written file is not executable; start.sh must be, or Linux cannot start the app.
+                tmp.chmod(0o755)
             staged.append(tmp)
     except OSError as exc:
         for tmp in staged:
